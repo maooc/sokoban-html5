@@ -76,7 +76,7 @@ const LEVELS = [
         boxes: [
             { x: 3, y: 6 },
             { x: 5, y: 6 },
-            { x: 7, y: 6 }
+            { x: 6, y: 6 }
         ]
     }
 ];
@@ -95,6 +95,20 @@ class LevelManager {
         
         const levelData = this.levels[levelIndex];
         const map = levelData.map.map(row => [...row]);
+        
+        for (let y = 0; y < ROWS; y++) {
+            for (let x = 0; x < COLS; x++) {
+                if (map[y][x] === TILES.PLAYER || map[y][x] === TILES.BOX) {
+                    map[y][x] = TILES.EMPTY;
+                }
+                if (map[y][x] === TILES.BOX_ON_GOAL) {
+                    map[y][x] = TILES.GOAL;
+                }
+                if (map[y][x] === TILES.PLAYER_ON_GOAL) {
+                    map[y][x] = TILES.GOAL;
+                }
+            }
+        }
         
         const player = { ...levelData.player };
         const boxes = levelData.boxes.map(box => ({ ...box }));

@@ -10,6 +10,10 @@ class Player {
         const newX = this.x + dx;
         const newY = this.y + dy;
         
+        if (newX < 0 || newX >= COLS || newY < 0 || newY >= ROWS) {
+            return false;
+        }
+        
         if (map[newY][newX] === TILES.WALL) {
             return false;
         }
@@ -19,6 +23,10 @@ class Player {
         if (boxIndex !== -1) {
             const boxNewX = newX + dx;
             const boxNewY = newY + dy;
+            
+            if (boxNewX < 0 || boxNewX >= COLS || boxNewY < 0 || boxNewY >= ROWS) {
+                return false;
+            }
             
             if (map[boxNewY][boxNewX] === TILES.WALL) {
                 return false;
